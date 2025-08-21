@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxDevi Invoice Maker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <div class="w-full max-w-[1800px] mx-auto bg-white shadow-2xl border border-gray-300 rounded-lg px-2 sm:px-4 md:px-8 lg:px-12 py-0 flex-1 flex flex-col">
+        <!-- Professional Invoice Header -->
+        <div class="flex flex-col md:flex-row items-center md:items-start border-b border-gray-300 px-2 sm:px-6 md:px-12 py-6 md:py-8 bg-gray-50 gap-4 md:gap-0">
+            <img id="logo" src="./cdn/logo.png" alt="LuxDevi Logo" class="w-32 sm:w-40 h-auto rounded shadow-sm md:mr-10 mb-4 md:mb-0">
+            <div class="flex-1">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 tracking-wide">LuxDevi Clothing</h1>
+                <p class="text-gray-700 text-base mt-1">615 SSL, Surat, Gujarat, 395010</p>
+                <p class="text-gray-700 text-base">Phone: +91 97127 63285</p>
+                <div class="flex flex-wrap items-center mt-2 space-x-0 sm:space-x-4 space-y-2 sm:space-y-0">
+                    <a href="https://www.instagram.com/luxdevi.in/" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800 mr-4">
+                        <svg class="w-5 h-5 mr-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm4.25 3.25a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5zm5.13.62a1.13 1.13 0 1 1-2.26 0 1.13 1.13 0 0 1 2.26 0z"/></svg>
+                        luxdevi.in
+                    </a>
+                    <a href="https://www.facebook.com/luxdevi.in/" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+                        <svg class="w-5 h-5 mr-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692V11.01h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.312h3.587l-.467 3.696h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg>
+                        LuxDevi Clothing
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoice/Customer Details -->
+        <form id="customerForm" autocomplete="off" onsubmit="return false;" class="px-2 sm:px-6 md:px-12 pt-6 md:pt-8 pb-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+                <div>
+                    <label for="customerName" class="block text-gray-700 font-semibold mb-2 text-lg">Customer Name</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-lg">
+                </div>
+                <div>
+                    <label for="customerNumber" class="block text-gray-700 font-semibold mb-2 text-lg">Customer Mobile</label>
+                    <div class="flex">
+                        <span class="inline-flex items-center px-3 rounded-l border border-r-0 border-gray-300 bg-gray-50 text-gray-600 text-lg select-none">+91</span>
+                        <input type="tel" id="customerNumber" placeholder="Enter mobile number" pattern="[0-9]{10,15}" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-lg"
+                            style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Product Table -->
+        <div class="px-2 sm:px-6 md:px-12 pb-4">
+            <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-4">Product Details</h3>
+            <div class="overflow-x-auto rounded border border-gray-200">
+                <table id="productTable" class="min-w-full bg-white text-base">
+                    <thead>
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <th class="px-4 py-3 text-left text-gray-700 font-semibold w-10">#</th>
+                            <th class="px-4 py-3 text-left text-gray-700 font-semibold">Product Name</th>
+                            <th class="px-4 py-3 text-center text-gray-700 font-semibold w-24">Qty</th>
+                            <th class="px-4 py-3 text-right text-gray-700 font-semibold w-32">Rate (&#8377;)</th>
+                            <th class="px-4 py-3 text-right text-gray-700 font-semibold w-36">Amount (&#8377;)</th>
+                            <th class="px-4 py-3 text-center text-gray-700 font-semibold w-20">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <button type="button" onclick="addProduct()"
+                class="mt-4 w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded shadow transition text-lg">
+                + Add Product
+            </button>
+        </div>
+
+        <!-- Invoice Actions -->
+        <div class="flex flex-col sm:flex-row flex-wrap gap-4 px-2 sm:px-6 md:px-12 py-6 border-t border-gray-200 bg-gray-50">
+            <button type="button" onclick="generateInvoice()"
+                class="w-full sm:w-auto px-7 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded shadow transition text-lg">
+                Generate Invoice
+            </button>
+            <button type="button" onclick="downloadPDF()"
+                class="w-full sm:w-auto px-7 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded shadow transition text-lg">
+                Download PDF
+            </button>
+            <!-- Share via WhatsApp button removed -->
+        </div>
+
+        <!-- Invoice Preview -->
+        <div id="invoice" class="px-2 sm:px-6 md:px-12 py-8"></div>
+    </div>
+
+    <script>
+        let invoiceHTML = "";
+
+        function addProduct(name = '', qty = 1, price = 0) {
+            const tbody = document.getElementById('productTable').querySelector('tbody');
+            const row = document.createElement('tr');
+            const rowCount = tbody.rows.length + 1;
+            row.innerHTML = `
+                <td class="px-3 py-2 text-gray-700 text-center">${rowCount}</td>
+                <td class="px-3 py-2"><input type="text" placeholder="Product Name" value="${name}" required class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-800"></td>
+                <td class="px-3 py-2 text-center"><input type="number" value="${qty}" min="1" required class="w-16 px-2 py-1 border border-gray-300 rounded text-center"></td>
+                <td class="px-3 py-2 text-right"><input type="number" value="${price}" min="0" step="0.01" required class="w-20 px-2 py-1 border border-gray-300 rounded text-right"></td>
+                <td class="px-3 py-2 text-right amount-cell">0.00</td>
+                <td class="px-3 py-2 text-center">
+                    <button type="button" class="bg-red-600 hover:bg-red-800 text-white font-semibold px-2 py-1 rounded transition" onclick="deleteRow(this)">🗑</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+            updateAmounts();
+            // Add event listeners for live calculation
+            const inputs = row.querySelectorAll('input');
+            inputs[1].addEventListener('input', updateAmounts);
+            inputs[2].addEventListener('input', updateAmounts);
+        }
+
+        function deleteRow(btn) {
+            const row = btn.closest('tr');
+            row.parentNode.removeChild(row);
+            updateRowNumbers();
+            updateAmounts();
+        }
+
+        function updateRowNumbers() {
+            const tbody = document.getElementById('productTable').querySelector('tbody');
+            Array.from(tbody.rows).forEach((row, idx) => {
+                row.cells[0].textContent = idx + 1;
+            });
+        }
+
+        function updateAmounts() {
+            const tbody = document.getElementById('productTable').querySelector('tbody');
+            Array.from(tbody.rows).forEach(row => {
+                const qty = parseFloat(row.cells[2].children[0].value) || 0;
+                const price = parseFloat(row.cells[3].children[0].value) || 0;
+                row.cells[4].textContent = (qty * price).toFixed(2);
+            });
+        }
+
+        function validateCustomer() {
+            const name = document.getElementById('customerName').value.trim();
+            const number = document.getElementById('customerNumber').value.trim();
+            if (!name) {
+                alert("Please enter customer name.");
+                document.getElementById('customerName').focus();
+                return false;
+            }
+            if (!number.match(/^[0-9]{10,15}$/)) {
+                alert("Please enter a valid customer number (10-15 digits).");
+                document.getElementById('customerNumber').focus();
+                return false;
+            }
+            return true;
+        }
+
+        function getProducts() {
+            const tbody = document.getElementById('productTable').querySelector('tbody');
+            const rows = Array.from(tbody.rows);
+            let products = [];
+            for (let row of rows) {
+                const name = row.cells[1].children[0].value.trim();
+                const qty = parseFloat(row.cells[2].children[0].value);
+                const price = parseFloat(row.cells[3].children[0].value);
+                if (!name) {
+                    alert("Please enter product name.");
+                    row.cells[1].children[0].focus();
+                    return null;
+                }
+                if (!(qty > 0)) {
+                    alert("Please enter a valid quantity for " + name);
+                    row.cells[2].children[0].focus();
+                    return null;
+                }
+                if (!(price >= 0)) {
+                    alert("Please enter a valid price for " + name);
+                    row.cells[3].children[0].focus();
+                    return null;
+                }
+                products.push({ name, qty, price, total: qty * price });
+            }
+            if (products.length === 0) {
+                alert("Add at least one product.");
+                return null;
+            }
+            return products;
+        }
+
+        // Helper to format mobile number with +91 prefix
+        function formatMobileWithPrefix(number) {
+            let n = number.trim();
+            // Remove any leading +91 or 91
+            n = n.replace(/^(\+91|91)/, '');
+            // Remove any non-digit characters
+            n = n.replace(/\D/g, '');
+            return '+91 ' + n;
+        }
+
+        function generateInvoice() {
+            if (!validateCustomer()) return;
+            const products = getProducts();
+            if (!products) return;
+
+            let subtotal = products.reduce((sum, p) => sum + p.total, 0);
+            const grandTotal = +subtotal.toFixed(2);
+            const date = new Date();
+            const dateStr = date.toLocaleDateString('en-IN');
+            const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            const invoiceNo = 'LD' + date.getFullYear().toString().slice(-2) + (date.getMonth()+1).toString().padStart(2,'0') + date.getDate().toString().padStart(2,'0') + '-' + date.getHours().toString().padStart(2,'0') + date.getMinutes().toString().padStart(2,'0');
+
+            // Responsive, full-width, professional invoice layout
+            let html = `
+            <div class="w-full max-w-[1800px] mx-auto border border-gray-300 rounded-xl shadow-2xl bg-white text-gray-900 text-base font-sans px-2 sm:px-6 md:px-12 py-8">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row items-center md:items-start border-b border-gray-300 pb-6 mb-6 gap-4 md:gap-0">
+                    <img src="./cdn/logo.png" alt="LuxDevi Logo" class="w-24 sm:w-32 md:w-40 h-auto rounded shadow mr-0 md:mr-8 mb-4 md:mb-0">
+                    <div class="flex-1">
+                        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-800 tracking-wide mb-1">LuxDevi Clothing</h2>
+                        <div class="text-gray-600 text-sm mb-0.5">615 SSL, Surat, Gujarat, 395010</div>
+                        <div class="text-gray-600 text-sm">Phone: +91 97127 63285</div>
+                    </div>
+                </div>
+                <!-- Invoice & Customer Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center">
+                            <span class="font-semibold min-w-[120px]">Invoice No:</span>
+                            <span class="ml-2 break-all">${invoiceNo}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center">
+                            <span class="font-semibold min-w-[120px]">Date:</span>
+                            <span class="ml-2">${dateStr} ${timeStr}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center">
+                            <span class="font-semibold min-w-[100px]">Customer:</span>
+                            <span class="ml-2 break-all">${escapeHTML(document.getElementById('customerName').value.trim())}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center">
+                            <span class="font-semibold min-w-[100px]">Mobile:</span>
+                            <span class="ml-2 break-all">${escapeHTML(formatMobileWithPrefix(document.getElementById('customerNumber').value.trim()))}</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Table -->
+                <div class="overflow-x-auto rounded border border-gray-200 mb-6">
+                <table class="min-w-full bg-white text-base">
+                    <thead>
+                        <tr class="bg-gray-100 border-b border-gray-200 text-gray-800">
+                            <th class="px-4 py-3 border-r border-gray-200 text-left w-10">#</th>
+                            <th class="px-4 py-3 border-r border-gray-200 text-left">Product</th>
+                            <th class="px-4 py-3 border-r border-gray-200 text-center w-24">Qty</th>
+                            <th class="px-4 py-3 border-r border-gray-200 text-right w-32">Rate (&#8377;)</th>
+                            <th class="px-4 py-3 text-right w-36">Amount (&#8377;)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            products.forEach((p, idx) => {
+                html += `<tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                    <td class="px-4 py-2 border-r border-gray-100 text-left align-middle">${idx + 1}</td>
+                    <td class="px-4 py-2 border-r border-gray-100 text-left align-middle break-words max-w-xs sm:max-w-sm md:max-w-md">${escapeHTML(p.name)}</td>
+                    <td class="px-4 py-2 border-r border-gray-100 text-center align-middle">${p.qty}</td>
+                    <td class="px-4 py-2 border-r border-gray-100 text-right align-middle">${p.price.toFixed(2)}</td>
+                    <td class="px-4 py-2 text-right align-middle">${p.total.toFixed(2)}</td>
+                </tr>`;
+            });
+            html += `
+                    </tbody>
+                </table>
+                </div>
+                <!-- Totals -->
+                <div class="flex flex-col items-end">
+                    <div class="w-full max-w-xs sm:max-w-sm md:max-w-md">
+                        <div class="flex justify-between items-center py-2 border-t border-gray-200">
+                            <span class="font-semibold text-gray-700 text-lg">Total</span>
+                                <span class="text-gray-900 text-lg font-bold">&#8377;${grandTotal.toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer -->
+                <div class="mt-8 text-center text-gray-600 text-sm border-t border-gray-200 pt-4">
+                    <div class="mb-1 font-medium text-gray-700">Thank you for shopping with LuxDevi Clothing!</div>
+                    <div class="italic">No returns or exchanges after 7 days. Please keep this invoice for warranty claims.</div>
+                </div>
+            </div>
+            `;
+            document.getElementById('invoice').innerHTML = html;
+            invoiceHTML = html;
+        }
+
+        function downloadPDF() {
+            if (!invoiceHTML) { alert("Generate invoice first"); return; }
+            const customerName = document.getElementById('customerName').value.trim() || "Customer";
+            // Sanitize filename: remove invalid characters for file names
+            const safeName = customerName.replace(/[^a-z0-9_\- ]/gi, '').replace(/\s+/g, '_');
+            const fileName = `LuxDevi_Invoice_${safeName}.pdf`;
+            const { jsPDF } = window.jspdf;
+            // A4 size in points: 595.28 x 841.89
+            const pdfWidth = 595.28;
+            const pdfHeight = 841.89;
+            const doc = new jsPDF({
+                orientation: "portrait",
+                unit: "pt",
+                format: [pdfWidth, pdfHeight]
+            });
+
+            // Remove font loading, as jsPDF does not support loading web fonts directly this way
+            // doc.addFont('https://fonts.gstatic.com/s/opensans/v40/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVI.woff2', 'OpenSans', 'normal');
+            // doc.setFont('OpenSans');
+
+            doc.html(document.getElementById('invoice'), {
+                callback: function (doc) { doc.save(fileName); },
+                x: 0,
+                y: 0,
+                width: pdfWidth, // match A4 width in points
+                windowWidth: document.getElementById('invoice').scrollWidth, // use actual content width for scaling
+                html2canvas: {
+                    scale: pdfWidth / document.getElementById('invoice').offsetWidth, // scale content to fit A4 width
+                    useCORS: true,
+                    allowTaint: true
+                }
+            });
+        }
+
+        // shareWhatsApp function removed
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, function (m) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[m];
+            });
+        }
+
+        // Add first product row by default
+        window.onload = function () {
+            addProduct();
+        };
+    </script>
+
+</body>
+
+</html>
